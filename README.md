@@ -1,57 +1,48 @@
-# Enhancing Real Estate Price Predictions with Random Forest Regression 🏡
+<p><a href="https://github.com/harshitha-venkatesh-2204"><img src="https://raw.githubusercontent.com/harshitha-venkatesh-2204/harshitha-venkatesh-2204/main/assets/strip.svg" width="100%" alt="Harshitha Venkatesh"></a></p>
 
-This repository contains the code and analysis for predicting real estate prices using the **RandomForestRegressor** algorithm. The project leverages **ensemble learning** to enhance prediction accuracy, reduce overfitting, and improve generalization, making it a robust model for real estate price prediction.
+# House price prediction
 
-## 📊 Project Overview
+<p><img src="https://img.shields.io/badge/Notebook-cfc8e3?style=flat-square" alt="Notebook"> <img src="https://img.shields.io/badge/Python-f4e4a6?style=flat-square" alt="Python"> <img src="https://img.shields.io/badge/scikit--learn-bfe3cb?style=flat-square" alt="scikit-learn"> <img src="https://img.shields.io/badge/pandas-bfe3cb?style=flat-square" alt="pandas"> <img src="https://img.shields.io/badge/Matplotlib-bfe3cb?style=flat-square" alt="Matplotlib"></p>
 
-The goal of this project is to develop a reliable model to predict real estate prices. Using **RandomForestRegressor**, we train multiple decision trees on random subsets of features and average their predictions. This approach helps reduce overfitting and captures important relationships between features.
+A notebook that predicts the median house value of California districts and compares linear regression, a decision tree and a random forest.
 
-### Key Steps:
-1. **Automated Dataset Handling**:
-   - Download and extract the dataset automatically.
-2. **Exploratory Data Analysis (EDA)**:
-   - Analyze data distribution, correlations, and important features.
-3. **Stratified Sampling**:
-   - Ensure that training and test sets are representative of the population.
-4. **Data Preprocessing**:
-   - Feature scaling, creation of new attributes (e.g., rooms per household, population per household), and custom transformations.
-5. **Random Forest Regression**:
-   - Apply the RandomForestRegressor to generate predictions and assess model performance.
+## Overview
 
-## 🛠️ Skills and Tools
+1. Download the California housing data and examine it.
+2. Split it into training and test sets, stratified by income band, with 20% held out.
+3. Build a preprocessing pipeline: median imputation, added ratio features such as rooms per household, scaling and one hot encoding.
+4. Compare three models with 10 fold cross validation.
+5. Tune the random forest with a grid search, then score the best model once on the test set.
 
-- **Scikit-Learn**: Model building, feature engineering, and evaluation.
-- **Pandas**: Data manipulation and preprocessing.
-- **NumPy**: Numerical operations and transformations.
-- **Seaborn/Matplotlib**: Visualizing data insights and model results.
-- **Exploratory Data Analysis (EDA)**: Identifying trends, correlations, and feature importance.
+## Contents
 
-## 🚀 Workflow
+| File | Description |
+| --- | --- |
+| `HousePricePrediction.ipynb` | The notebook, with its outputs saved |
+| `HousePricePrediction.html` | The same notebook exported to HTML |
+| `Datasets/Housing/` | A copy of the data, as `housing.csv` and `housing.tgz` |
 
-1. **Data Download and Preprocessing**:
-   - Automatically download the dataset and extract its contents.
-   - Perform data cleaning, handle missing values, and preprocess features.
+## How to run
 
-2. **Feature Engineering**:
-   - Create new meaningful attributes like rooms per household and population per household.
+```bash
+pip install numpy pandas scipy scikit-learn matplotlib seaborn six jupyter
+jupyter notebook HousePricePrediction.ipynb
+```
 
-3. **EDA**:
-   - Visualize relationships between variables and understand the dataset better.
+When it runs, the notebook downloads `housing.tgz` from the `ageron/handson-ml2` repository on GitHub into `datasets/housing/`.
 
-4. **Model Training**:
-   - Apply **RandomForestRegressor** with hyperparameter tuning and evaluate performance using cross-validation.
+## Results
 
-5. **Model Evaluation**:
-   - Assess model accuracy and feature importance to identify key factors influencing real estate prices.
+Root mean squared error in US dollars, taken from the outputs saved in the notebook.
 
-## 📈 Results
+| Model | Mean RMSE over 10 folds | Standard deviation |
+| --- | --- | --- |
+| Linear regression | 69,104.08 | 2,880.33 |
+| Decision tree | 71,589.01 | 2,601.63 |
+| Random forest | 50,382.65 | 2,174.77 |
 
-By using RandomForestRegressor, the model provides accurate predictions for real estate prices and valuable insights into factors such as:
+The grid search picked 30 trees with 8 features per split. That model scored an RMSE of 47,720.35 on the test set, with a 95% confidence interval of 45,730.68 to 49,630.32.
 
-- Location
-- Rooms per household
-- Population per household
-- Proximity to key amenities
+---
 
-These insights can be used to make informed decisions in the real estate market
-
+<sub>Part of <a href="https://github.com/harshitha-venkatesh-2204">Harshitha Venkatesh's work on GitHub</a>.</sub>
